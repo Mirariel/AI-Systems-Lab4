@@ -1,0 +1,13 @@
+label,model,concurrency,requests,errors,ttft_p50_s,ttft_p95_s,tokens_per_s_per_user_p50,throughput_tokens_per_s,reasoning
+before,gemma4:12b-it-q4_K_M,1,16,0,1.059,1.323,10.3,10.0,False
+before,gemma4:12b-it-q4_K_M,2,16,0,16.923,22.288,10.1,10.0,False
+before,gemma4:12b-it-q4_K_M,4,16,0,41.741,57.495,10.1,9.9,False
+before,gemma4:12b-it-q4_K_M,8,16,0,98.691,103.115,9.5,9.6,False
+step1-gpu,gemma4:12b-it-q4_K_M,1,16,0,0.296,0.531,22.6,22.5,False
+step1-gpu,gemma4:12b-it-q4_K_M,2,16,0,7.068,9.271,22.8,23.5,False
+step1-gpu,gemma4:12b-it-q4_K_M,4,16,0,17.948,24.885,22.7,23.2,False
+step1-gpu,gemma4:12b-it-q4_K_M,8,16,0,42.369,49.009,23.1,23.7,False
+after,gemma4:26b-a4b-it-qat,1,16,0,0.251,0.326,31.9,30.3,False
+after,gemma4:26b-a4b-it-qat,2,16,0,7.411,7.604,27.9,27.2,False
+after,gemma4:26b-a4b-it-qat,4,16,0,15.682,23.434,28.0,26.8,False
+after,gemma4:26b-a4b-it-qat,8,16,0,38.189,43.741,28.1,27.3,False

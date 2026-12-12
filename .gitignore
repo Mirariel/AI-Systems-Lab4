@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.claude/
+
+# Демо-матеріали лекції: у структуру здачі не входять
+/bench.py
+/stream_demo.py
+/web/
+/colab_run.ipynb
+/colab_result.ipynb

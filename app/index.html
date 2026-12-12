@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дедлайнер</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Дедлайнер</h1>
+  <p id="server" role="status">Перевіряю сервер моделі…</p>
+</header>
+<main>
+  <p id="file-warning" class="notice" hidden>Сторінку відкрито з диска, тому браузер не дасть їй працювати.
+    Запустіть у теці застосунку <code>py -m http.server 8000 --bind 127.0.0.1</code> і відкрийте <code>http://127.0.0.1:8000</code>.</p>
+
+  <form id="form">
+    <label for="source">Повідомлення з чату або лист викладача</label>
+    <textarea id="source" rows="9" placeholder="Вставте сюди текст як є: з іменами, смайликами й балачками."></textarea>
+    <div class="row">
+      <label class="inline">Написано <input id="ref-date" type="date" required></label>
+      <label class="button secondary">Відкрити .txt<input id="file" type="file" accept=".txt,.md,text/plain" hidden></label>
+      <button type="button" id="example" class="secondary">Приклад</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancel" class="secondary" hidden>Скасувати</button>
+      <button type="submit" id="submit">Знайти завдання</button>
+    </div>
+    <p class="hint">Від дати написання рахуються «завтра», «у пʼятницю», «через тиждень».</p>
+  </form>
+
+  <section id="progress" hidden aria-live="polite">
+    <p><span class="spinner" aria-hidden="true"></span><span id="progress-text"></span></p>
+    <ul id="progress-list"></ul>
+  </section>
+
+  <p id="error" class="notice error" role="alert" hidden></p>
+
+  <section id="result" hidden>
+    <div class="row">
+      <h2 id="result-title"></h2>
+      <span class="spacer"></span>
+      <button type="button" id="plan" class="secondary">Скласти план</button>
+      <button type="button" id="ics">Зберегти в календар (.ics)</button>
+    </div>
+    <ul id="tasks"></ul>
+    <p class="hint" id="stats"></p>
+  </section>
+
+  <section id="plan-box" hidden>
+    <h2>План роботи</h2>
+    <div id="plan-text"></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+<script nomodule>document.getElementById("file-warning").hidden = false;</script>
+<script>if (location.protocol === "file:") document.getElementById("file-warning").hidden = false;</script>
+</body>
+</html>

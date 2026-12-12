@@ -1,0 +1,4 @@
+# Модель застосунку: Gemma 4 26B A4B (MoE), instruct, QAT-ваги в Q4_0.
+# Через OpenAI-сумісний API довжину контексту задати не можна, тому вона зафіксована тут.
+FROM gemma4:26b-a4b-it-qat
+PARAMETER num_ctx 8192
